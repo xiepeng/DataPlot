@@ -22,3 +22,12 @@ Sample standard deviation of the 359 month-over-month index returns (Dec 1996 â€
 | Dividends reinvested | 0.87% | 3.71% | 12.86% |
 
 Returns are computed from monthly *average* index levels, which smooths intra-month moves and understates volatility versus month-end closes. The dividend adjustment is a near-constant monthly add-on, so it leaves the standard deviation essentially unchanged.
+
+## Lump sum vs. dollar-cost averaging (dividends reinvested)
+
+| Strategy | Final value | Annualised return | Max drawdown | Std dev of monthly $ change |
+|---|---|---|---|---|
+| Lump sum ($360,000 in Dec 1996) | $6,208,346 | 9.99% (CAGR) | -49.0% | $71,073 |
+| DCA ($1,000/month) | $2,404,692 | 10.75% (IRR) | -43.0% | $26,111 |
+
+Per-dollar (time-weighted) monthly volatility is identical, 3.71%, because every dollar earns the index return; DCA differs only in how much capital is exposed at each point in time.

@@ -73,3 +73,36 @@ for name, rv in (("Price only", False), ("Dividends reinvested", True)):
     sd = statistics.stdev(r)
     print(f"{name:22s} mean {statistics.mean(r)*100:.2f}%  monthly std dev {sd*100:.2f}%  "
           f"annualised (x sqrt12) {sd*12**0.5*100:.2f}%")
+
+# --- Lump sum vs. dollar-cost averaging ---
+def path(reinvest, lump):
+    """Month-end portfolio values (value at start of month i+1 before that month's contribution)."""
+    shares = (MONTHLY * MONTHS) / prices[0] if lump else 0.0
+    vals, pnl = [], []
+    for i in range(MONTHS):
+        if i and reinvest:
+            shares += shares * (divs[i-1] / 12) / prices[i]
+        if not lump:
+            shares += MONTHLY / prices[i]
+        vals.append(shares * prices[i])
+    return vals
+
+def max_dd(v):
+    peak, dd = v[0], 0.0
+    for x in v:
+        peak = max(peak, x); dd = min(dd, x / peak - 1)
+    return dd
+
+print("\nLump sum ($360,000 at start) vs DCA ($1,000/month), dividends reinvested")
+for name, lump in (("Lump sum", True), ("DCA", False)):
+    v = path(True, lump)
+    dv = [v[i] - v[i-1] for i in range(1, len(v))]
+    print(f"{name:9s} final ${v[-1]:,.0f}  max drawdown {max_dd(v)*100:.1f}%  "
+          f"std dev of monthly $ change ${statistics.stdev(dv):,.0f}")
+lv = 360000 * 1.0
+import math
+sh = lv / prices[0]
+for i in range(1, MONTHS):
+    sh += sh * (divs[i-1] / 12) / prices[i]
+fin = sh * prices[-1]
+print(f"Lump sum annualised return (CAGR, 29.9 yrs): {((fin/lv)**(12/(MONTHS-1))-1)*100:.2f}%")
