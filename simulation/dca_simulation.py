@@ -60,3 +60,16 @@ for name, rv in (("Price only", False), ("Dividends reinvested", True)):
     cal = calendar_returns(rv)
     print(f"{name:22s} final value ${v:,.0f}  ({v/invested:.2f}x)  "
           f"annualised IRR {a*100:.2f}%  mean calendar-yr return {sum(cal)/len(cal)*100:.2f}%")
+
+# --- Volatility of monthly returns (sample standard deviation) ---
+import statistics
+def monthly_returns(reinvest):
+    return [prices[i] / prices[i-1] - 1 + (divs[i-1] / 12 / prices[i-1] if reinvest else 0)
+            for i in range(1, len(prices))]
+
+print("\nMonthly return volatility (sample std dev, 359 monthly returns)")
+for name, rv in (("Price only", False), ("Dividends reinvested", True)):
+    r = monthly_returns(rv)
+    sd = statistics.stdev(r)
+    print(f"{name:22s} mean {statistics.mean(r)*100:.2f}%  monthly std dev {sd*100:.2f}%  "
+          f"annualised (x sqrt12) {sd*12**0.5*100:.2f}%")
